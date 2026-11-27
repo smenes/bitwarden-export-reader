@@ -13,8 +13,8 @@
 À faire une fois, puis à chaque changement de format chez Bitwarden.
 
 1. Crée un **compte Bitwarden gratuit réservé aux tests**, avec une adresse qui ne sert qu'à ça. N'utilise **jamais** ton vrai compte.
-2. Dans le coffre web : *Outils → Importer des données*. Choisis le format « Bitwarden (json) », puis le fichier `source/all-types.fake.json`.
-3. *Outils → Exporter le coffre*. Format : `.json (Encrypted)`, puis type « Protégé par mot de passe ». Mot de passe : `fausses-donnees-pbkdf2`. Enregistre sous `real/bitwarden-pbkdf2.fake.json`.
+2. Dans le coffre web : *Importer des données* (menu *Outils* ou *Paramètres* selon la version). Choisis le format « Bitwarden (json) », puis le fichier `source/all-types.fake.json`.
+3. Page *Export*. Format de fichier : `.json (Encrypted)`, type d'exportation : « Protégé par mot de passe ». Mot de passe : `fausses-donnees-pbkdf2`. Enregistre sous `real/bitwarden-pbkdf2.fake.json`.
 4. *Paramètres → Sécurité → Clés* : change l'algorithme KDF du **compte** pour Argon2id. Un export utilise toujours le KDF du compte, d'où cette étape. Refais l'export avec le mot de passe `fausses-donnees-argon2id` et enregistre sous `real/bitwarden-argon2id.fake.json`.
 5. Facultatif : crée une organisation gratuite de test et importe-y le même fichier. Exporte-la avec le mot de passe `fausses-donnees-organisation` sous `real/bitwarden-organization.fake.json`.
 6. Lance `pytest`. Les tests vérifient que chaque fichier s'ouvre et ne contient que des données FAKE.
