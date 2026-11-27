@@ -1,0 +1,9 @@
+{
+  "encrypted": true,
+  "passwordProtected": true,
+  "salt": "VoHdNIWSA4zb419pqsHmag==",
+  "kdfType": 0,
+  "kdfIterations": 5000,
+  "encKeyValidation_DO_NOT_EDIT": "2.5jSvyFT4mZJ6W1k3ZPMCcw==|QXmPYp9q7qD5c2uE27hRtDQfHQnzIuFVGnNPJxJ8estq5RmD6PnphM8EmbI7eHgg|IvGKIfF2+VoYVYu9wxhYbaUiOgKGymOlDqBSibDzyQg=",
+  "data": "2.qokJ1w7m1KSuz51PQs/qqA==|muy4YseGpAa4pXMH8uSoLig08cZrXuHx8FaCeP9ynZvRG7qyEcoP2QVSmcU+IYf5IMyxniCbCAD2m2g/FQCFVw==|3gtD1b343G6vxT1LJnCvKdvS1SkmzlNXUylTu1a4LhI="
+}

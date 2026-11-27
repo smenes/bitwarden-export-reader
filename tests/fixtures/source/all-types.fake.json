@@ -1,0 +1,353 @@
+{
+  "encrypted": false,
+  "folders": [
+    {
+      "id": "0f0c1d1e-0000-4000-8000-00000000f001",
+      "name": "FAKE Personnel"
+    },
+    {
+      "id": "0f0c1d1e-0000-4000-8000-00000000f002",
+      "name": "FAKE Finances"
+    },
+    {
+      "id": "0f0c1d1e-0000-4000-8000-00000000f003",
+      "name": "FAKE Finances/FAKE Archives"
+    }
+  ],
+  "items": [
+    {
+      "passwordHistory": [
+        {
+          "lastUsedDate": "2025-11-01T12:00:00.000Z",
+          "password": "FAKE-ancien-mot-de-passe-1"
+        },
+        {
+          "lastUsedDate": "2025-06-01T12:00:00.000Z",
+          "password": "FAKE-ancien-mot-de-passe-2"
+        }
+      ],
+      "revisionDate": "2026-03-02T08:00:00.000Z",
+      "creationDate": "2026-01-15T10:30:00.000Z",
+      "deletedDate": null,
+      "archivedDate": null,
+      "id": "1a2b3c4d-0000-4000-8000-000000000001",
+      "organizationId": null,
+      "folderId": "0f0c1d1e-0000-4000-8000-00000000f001",
+      "type": 1,
+      "reprompt": 0,
+      "name": "FAKE Courriel principal",
+      "notes": "FAKE note : compte de démonstration.\nDeuxième ligne.",
+      "favorite": true,
+      "collectionIds": null,
+      "fields": [
+        {
+          "name": "FAKE Question secrète",
+          "value": "FAKE réponse",
+          "type": 0,
+          "linkedId": null
+        },
+        {
+          "name": "FAKE Code de récupération",
+          "value": "FAKE-RECOVERY-1234",
+          "type": 1,
+          "linkedId": null
+        },
+        {
+          "name": "FAKE Compte pro",
+          "value": "true",
+          "type": 2,
+          "linkedId": null
+        },
+        {
+          "name": "FAKE Identifiant lié",
+          "value": null,
+          "type": 3,
+          "linkedId": 100
+        }
+      ],
+      "login": {
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://mail.example.com"
+          },
+          {
+            "match": 1,
+            "uri": "https://example.com/connexion"
+          },
+          {
+            "match": 3,
+            "uri": "androidapp://com.example.mail"
+          }
+        ],
+        "fido2Credentials": [
+          {
+            "credentialId": "5f1b8a3e-0000-4000-8000-0000000000aa",
+            "keyType": "public-key",
+            "keyAlgorithm": "ECDSA",
+            "keyCurve": "P-256",
+            "keyValue": "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgbl0waG9G2nTqty8HJD0ao2lyQuB3T8Hl//owfDzv+c+hRANCAAQ0PKXGsj1163OmKHy3JZ+J/eqcV7zcjkW9PCokpQU9kWjvg2tzk3z/wi9hR5uCTOMt0WRj281P7Sctzo2fjCzm",
+            "rpId": "example.com",
+            "userHandle": "RkFLRS11c2VyLWhhbmRsZQ==",
+            "userName": "fake.user@example.com",
+            "counter": "0",
+            "rpName": "FAKE Example",
+            "userDisplayName": "FAKE Utilisateur",
+            "discoverable": "true",
+            "creationDate": "2026-01-15T10:30:00.000Z"
+          }
+        ],
+        "username": "fake.user@example.com",
+        "password": "FAKE-Mot-de-passe-123!",
+        "totp": "otpauth://totp/FAKE:fake.user@example.com?secret=JBSWY3DPEHPK3PXP&issuer=FAKE"
+      }
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2026-03-02T08:00:00.000Z",
+      "creationDate": "2026-01-15T10:30:00.000Z",
+      "deletedDate": null,
+      "archivedDate": null,
+      "id": "1a2b3c4d-0000-4000-8000-000000000002",
+      "organizationId": null,
+      "folderId": "0f0c1d1e-0000-4000-8000-00000000f002",
+      "type": 1,
+      "reprompt": 1,
+      "name": "FAKE Banque en ligne (réauthentification)",
+      "notes": null,
+      "favorite": false,
+      "collectionIds": null,
+      "login": {
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://banque.example.org"
+          }
+        ],
+        "username": "FAKE-client-0042",
+        "password": "FAKE-Banque-456",
+        "totp": "JBSWY3DPEHPK3PXP",
+        "fido2Credentials": []
+      }
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2026-03-02T08:00:00.000Z",
+      "creationDate": "2026-01-15T10:30:00.000Z",
+      "deletedDate": null,
+      "archivedDate": "2026-02-01T09:00:00.000Z",
+      "id": "1a2b3c4d-0000-4000-8000-000000000003",
+      "organizationId": null,
+      "folderId": null,
+      "type": 1,
+      "reprompt": 0,
+      "name": "FAKE Élément archivé",
+      "notes": null,
+      "favorite": false,
+      "collectionIds": null,
+      "login": {
+        "uris": [],
+        "username": "fake.archive",
+        "password": "FAKE-archive-789",
+        "totp": null,
+        "fido2Credentials": []
+      }
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2026-03-02T08:00:00.000Z",
+      "creationDate": "2026-01-15T10:30:00.000Z",
+      "deletedDate": null,
+      "archivedDate": null,
+      "id": "1a2b3c4d-0000-4000-8000-000000000004",
+      "organizationId": null,
+      "folderId": "0f0c1d1e-0000-4000-8000-00000000f003",
+      "type": 2,
+      "reprompt": 0,
+      "name": "FAKE Note sécurisée",
+      "notes": "FAKE contenu de la note.\nCode du portail : FAKE-0000.\n<b>pas du HTML</b>",
+      "favorite": false,
+      "collectionIds": null,
+      "secureNote": {
+        "type": 0
+      }
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2026-03-02T08:00:00.000Z",
+      "creationDate": "2026-01-15T10:30:00.000Z",
+      "deletedDate": null,
+      "archivedDate": null,
+      "id": "1a2b3c4d-0000-4000-8000-000000000005",
+      "organizationId": null,
+      "folderId": "0f0c1d1e-0000-4000-8000-00000000f002",
+      "type": 3,
+      "reprompt": 0,
+      "name": "FAKE Carte Visa",
+      "notes": null,
+      "favorite": true,
+      "collectionIds": null,
+      "card": {
+        "cardholderName": "FAKE Titulaire",
+        "brand": "Visa",
+        "number": "4111111111111111",
+        "expMonth": "4",
+        "expYear": "2030",
+        "code": "123"
+      }
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2026-03-02T08:00:00.000Z",
+      "creationDate": "2026-01-15T10:30:00.000Z",
+      "deletedDate": null,
+      "archivedDate": null,
+      "id": "1a2b3c4d-0000-4000-8000-000000000006",
+      "organizationId": null,
+      "folderId": null,
+      "type": 4,
+      "reprompt": 0,
+      "name": "FAKE Identité",
+      "notes": null,
+      "favorite": false,
+      "collectionIds": null,
+      "fields": [
+        {
+          "name": "FAKE Prénom lié",
+          "value": null,
+          "type": 3,
+          "linkedId": 416
+        }
+      ],
+      "identity": {
+        "title": "Mme",
+        "firstName": "FAKE-Prénom",
+        "middleName": "FAKE-Second",
+        "lastName": "FAKE-Nom",
+        "address1": "123 rue Factice",
+        "address2": "App. 4",
+        "address3": null,
+        "city": "Faussevile",
+        "state": "QC",
+        "postalCode": "H0H 0H0",
+        "country": "CA",
+        "company": "FAKE Entreprise inc.",
+        "email": "fake@example.com",
+        "phone": "555-555-0100",
+        "ssn": "000-000-000",
+        "username": "fake.identite",
+        "passportNumber": "FAKE00000",
+        "licenseNumber": "FAKE-L0000-000000-00"
+      }
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2026-03-02T08:00:00.000Z",
+      "creationDate": "2026-01-15T10:30:00.000Z",
+      "deletedDate": null,
+      "archivedDate": null,
+      "id": "1a2b3c4d-0000-4000-8000-000000000007",
+      "organizationId": null,
+      "folderId": "0f0c1d1e-0000-4000-8000-00000000f003",
+      "type": 5,
+      "reprompt": 0,
+      "name": "FAKE Clé SSH",
+      "notes": null,
+      "favorite": false,
+      "collectionIds": null,
+      "sshKey": {
+        "privateKey": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtz\nc2gtZWQyNTUxOQAAACC4adj66akiidjT0KgpjFPIXcbv+Js5UBmNjJ0zQRFYKwAA\nAIhSsaqgUrGqoAAAAAtzc2gtZWQyNTUxOQAAACC4adj66akiidjT0KgpjFPIXcbv\n+Js5UBmNjJ0zQRFYKwAAAEDRSncDCY8aWXAfSR5WbdWYHU2KH0bXYIQs7Pv7iOW4\npLhp2PrpqSKJ2NPQqCmMU8hdxu/4mzlQGY2MnTNBEVgrAAAAAAECAwQF\n-----END OPENSSH PRIVATE KEY-----\n",
+        "publicKey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILhp2PrpqSKJ2NPQqCmMU8hdxu/4mzlQGY2MnTNBEVgr fake@example",
+        "keyFingerprint": "SHA256:9nwAfdL+egCOzU66TFNS4GP31Tvv+W3EO5efBLLbzsM"
+      }
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2026-03-02T08:00:00.000Z",
+      "creationDate": "2026-01-15T10:30:00.000Z",
+      "deletedDate": null,
+      "archivedDate": null,
+      "id": "1a2b3c4d-0000-4000-8000-000000000008",
+      "organizationId": null,
+      "folderId": "0f0c1d1e-0000-4000-8000-00000000f002",
+      "type": 6,
+      "reprompt": 0,
+      "name": "FAKE Compte bancaire",
+      "notes": null,
+      "favorite": false,
+      "collectionIds": null,
+      "bankAccount": {
+        "bankName": "FAKE Banque",
+        "nameOnAccount": "FAKE Titulaire",
+        "accountType": "checking",
+        "accountNumber": "000123456789",
+        "routingNumber": "000000000",
+        "branchNumber": "00000",
+        "pin": "0000",
+        "swiftCode": "FAKEXX00",
+        "iban": "XX00FAKE0000000000000000",
+        "bankContactPhone": "1-555-555-0199"
+      }
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2026-03-02T08:00:00.000Z",
+      "creationDate": "2026-01-15T10:30:00.000Z",
+      "deletedDate": null,
+      "archivedDate": null,
+      "id": "1a2b3c4d-0000-4000-8000-000000000009",
+      "organizationId": null,
+      "folderId": null,
+      "type": 7,
+      "reprompt": 0,
+      "name": "FAKE Permis de conduire",
+      "notes": null,
+      "favorite": false,
+      "collectionIds": null,
+      "driversLicense": {
+        "firstName": "FAKE-Prénom",
+        "middleName": null,
+        "lastName": "FAKE-Nom",
+        "dateOfBirth": "1990-01-15",
+        "licenseNumber": "FAKE-D0000-000000",
+        "issuingCountry": "CA",
+        "issuingState": "QC",
+        "issueDate": "2020-06-01",
+        "expirationDate": "2028-06-01",
+        "issuingAuthority": "FAKE Autorité",
+        "licenseClass": "5"
+      }
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2026-03-02T08:00:00.000Z",
+      "creationDate": "2026-01-15T10:30:00.000Z",
+      "deletedDate": null,
+      "archivedDate": null,
+      "id": "1a2b3c4d-0000-4000-8000-000000000010",
+      "organizationId": null,
+      "folderId": null,
+      "type": 8,
+      "reprompt": 0,
+      "name": "FAKE Passeport",
+      "notes": null,
+      "favorite": false,
+      "collectionIds": null,
+      "passport": {
+        "surname": "FAKE-Nom",
+        "givenName": "FAKE-Prénom",
+        "dateOfBirth": "1990-01-15",
+        "sex": "F",
+        "birthPlace": "Faussevile",
+        "nationality": "CAN",
+        "issuingCountry": "CA",
+        "passportNumber": "FK000000",
+        "passportType": "P",
+        "nationalIdentificationNumber": "FAKE-000-000",
+        "issuingAuthority": "FAKE Passeport Canada",
+        "issueDate": "2020-06-01",
+        "expirationDate": "2030-06-01"
+      }
+    }
+  ]
+}
