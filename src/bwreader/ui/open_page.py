@@ -134,9 +134,7 @@ class OpenPage(QWidget):
         self.choose_button.setEnabled(not busy)
         for widget in (self.password_label, self.password_edit, self.show_password):
             widget.setEnabled(needs_password and not busy)
-        self.open_button.setEnabled(
-            needs_password and not busy and bool(self.password_edit.text())
-        )
+        self.open_button.setEnabled(needs_password and not busy and bool(self.password_edit.text()))
 
     def _toggle_password(self, visible: bool) -> None:
         mode = QLineEdit.EchoMode.Normal if visible else QLineEdit.EchoMode.Password

@@ -103,10 +103,18 @@ def org_export(source: dict) -> dict:
     """Same items, organization-style: collections instead of folders."""
     org_id = "0a0a0a0a-0000-4000-8000-000000000001"
     cols = [
-        {"id": "c0000000-0000-4000-8000-000000000001", "organizationId": org_id,
-         "name": "FAKE Collection famille", "externalId": None},
-        {"id": "c0000000-0000-4000-8000-000000000002", "organizationId": org_id,
-         "name": "FAKE Collection travail", "externalId": "FAKE-EXT-1"},
+        {
+            "id": "c0000000-0000-4000-8000-000000000001",
+            "organizationId": org_id,
+            "name": "FAKE Collection famille",
+            "externalId": None,
+        },
+        {
+            "id": "c0000000-0000-4000-8000-000000000002",
+            "organizationId": org_id,
+            "name": "FAKE Collection travail",
+            "externalId": "FAKE-EXT-1",
+        },
     ]
     items = []
     for i, item in enumerate(copy.deepcopy(source["items"])):
@@ -125,16 +133,23 @@ def main() -> None:
     files: dict[str, dict] = {}
 
     files["pbkdf2.fake.json"] = password_protect(
-        source_text, PASSWORDS["pbkdf2.fake.json"], PBKDF2, "pbkdf2")
+        source_text, PASSWORDS["pbkdf2.fake.json"], PBKDF2, "pbkdf2"
+    )
     files["argon2id.fake.json"] = password_protect(
-        source_text, PASSWORDS["argon2id.fake.json"], ARGON2, "argon2id")
+        source_text, PASSWORDS["argon2id.fake.json"], ARGON2, "argon2id"
+    )
     files["unknown-things.fake.json"] = password_protect(
-        dumps(unknown_things(source)), PASSWORDS["unknown-things.fake.json"], PBKDF2, "unknown")
+        dumps(unknown_things(source)), PASSWORDS["unknown-things.fake.json"], PBKDF2, "unknown"
+    )
     files["organization.fake.json"] = password_protect(
-        dumps(org_export(source)), PASSWORDS["organization.fake.json"], PBKDF2, "org")
+        dumps(org_export(source)), PASSWORDS["organization.fake.json"], PBKDF2, "org"
+    )
     files["empty-vault.fake.json"] = password_protect(
         dumps({"encrypted": False, "folders": [], "items": []}),
-        PASSWORDS["empty-vault.fake.json"], PBKDF2, "empty")
+        PASSWORDS["empty-vault.fake.json"],
+        PBKDF2,
+        "empty",
+    )
 
     tampered = copy.deepcopy(files["pbkdf2.fake.json"])
     iv, data, mac = tampered["data"][2:].split("|")

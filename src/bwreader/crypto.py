@@ -75,9 +75,7 @@ class IntegrityError(CryptoError):
 def _int_in_range(value: object, bounds: tuple[int, int]) -> bool:
     # bool is a subclass of int in Python; JSON true/false must not count.
     return (
-        isinstance(value, int)
-        and not isinstance(value, bool)
-        and bounds[0] <= value <= bounds[1]
+        isinstance(value, int) and not isinstance(value, bool) and bounds[0] <= value <= bounds[1]
     )
 
 

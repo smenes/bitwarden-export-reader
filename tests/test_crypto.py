@@ -7,25 +7,20 @@ import pytest
 from bwreader import crypto
 
 # Official vectors from bitwarden/sdk-internal @ 3dd0ef5c,
-# crates/bitwarden-crypto/src/keys/kdf.rs and keys/utils.rs (unit tests).
+# crates/bitwarden-crypto/src/keys/kdf.rs and keys/utils.rs (unit tests),
+# written there as decimal byte lists, here in hexadecimal.
 SDK_PASSWORD = b"67t9b5g67$%Dh89n"
 SDK_SALT = b"test_key"
-SDK_PBKDF2_10000 = bytes([
-    31, 79, 104, 226, 150, 71, 177, 90, 194, 80, 172, 209, 17, 129, 132, 81,
-    138, 167, 69, 167, 254, 149, 2, 27, 39, 197, 64, 42, 22, 195, 86, 75,
-])
-SDK_ARGON2_4_32_2 = bytes([
-    207, 240, 225, 177, 162, 19, 163, 76, 98, 106, 179, 175, 224, 9, 17, 240,
-    20, 147, 237, 47, 246, 150, 141, 184, 62, 225, 131, 242, 51, 53, 225, 242,
-])
-SDK_STRETCHED_ENC = bytes([
-    111, 31, 178, 45, 238, 152, 37, 114, 143, 215, 124, 83, 135, 173, 195, 23,
-    142, 134, 120, 249, 61, 132, 163, 182, 113, 197, 189, 204, 188, 21, 237, 96,
-])
-SDK_STRETCHED_MAC = bytes([
-    221, 127, 206, 234, 101, 27, 202, 38, 86, 52, 34, 28, 78, 28, 185, 16,
-    48, 61, 127, 166, 209, 247, 194, 87, 232, 26, 48, 85, 193, 249, 179, 155,
-])
+SDK_PBKDF2_10000 = bytes.fromhex("1f4f68e29647b15ac250acd1118184518aa745a7fe95021b27c5402a16c3564b")
+SDK_ARGON2_4_32_2 = bytes.fromhex(
+    "cff0e1b1a213a34c626ab3afe00911f01493ed2ff6968db83ee183f23335e1f2"
+)
+SDK_STRETCHED_ENC = bytes.fromhex(
+    "6f1fb22dee9825728fd77c5387adc3178e8678f93d84a3b671c5bdccbc15ed60"
+)
+SDK_STRETCHED_MAC = bytes.fromhex(
+    "dd7fceea651bca265634221c4e1cb910303d7fa6d1f7c257e81a3055c1f9b39b"
+)
 
 
 def test_pbkdf2_matches_bitwarden_sdk():
