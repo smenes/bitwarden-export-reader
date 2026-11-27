@@ -1,7 +1,6 @@
 """The app must never talk to the network."""
 
 import ast
-import socket
 from pathlib import Path
 
 import pytest
@@ -35,16 +34,6 @@ def test_no_network_module_is_imported(path):
             assert name != forbidden and not name.startswith(forbidden + "."), (
                 f"{path.name} imports {name}"
             )
-
-
-@pytest.fixture
-def no_sockets(monkeypatch):
-    def refuse(*args, **kwargs):
-        raise AssertionError("network access attempted")
-
-    monkeypatch.setattr(socket, "socket", refuse)
-    monkeypatch.setattr(socket, "create_connection", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
 
 
 def test_decrypting_works_without_network(no_sockets):
