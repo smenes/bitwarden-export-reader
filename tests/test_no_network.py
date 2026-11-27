@@ -11,10 +11,28 @@ from fixture_passwords import PASSWORDS
 SRC = Path(__file__).resolve().parent.parent / "src" / "bwreader"
 
 FORBIDDEN_MODULES = {
-    "socket", "ssl", "http", "urllib", "ftplib", "smtplib", "poplib", "imaplib",
-    "telnetlib", "xmlrpc", "asyncio", "requests", "httpx", "aiohttp", "webbrowser",
-    "PySide6.QtNetwork", "PySide6.QtWebEngineCore", "PySide6.QtWebEngineWidgets",
+    "socket",
+    "ssl",
+    "http",
+    "urllib.request",
+    "urllib.robotparser",
+    "ftplib",
+    "smtplib",
+    "poplib",
+    "imaplib",
+    "telnetlib",
+    "xmlrpc",
+    "asyncio",
+    "requests",
+    "httpx",
+    "aiohttp",
+    "webbrowser",
+    "PySide6.QtNetwork",
+    "PySide6.QtWebEngineCore",
+    "PySide6.QtWebEngineWidgets",
 }
+# urllib.parse only splits text (used to read otpauth:// TOTP keys); it has no network code.
+ALLOWED = {"urllib.parse", "urllib.parse.parse_qs", "urllib.parse.urlsplit"}
 
 
 def _imports(path: Path):
@@ -30,6 +48,10 @@ def _imports(path: Path):
 @pytest.mark.parametrize("path", sorted(SRC.rglob("*.py")), ids=lambda p: p.name)
 def test_no_network_module_is_imported(path):
     for name in _imports(path):
+        if name == "urllib":
+            raise AssertionError(f"{path.name} imports urllib; import urllib.parse explicitly")
+        if name in ALLOWED:
+            continue
         for forbidden in FORBIDDEN_MODULES:
             assert name != forbidden and not name.startswith(forbidden + "."), (
                 f"{path.name} imports {name}"
