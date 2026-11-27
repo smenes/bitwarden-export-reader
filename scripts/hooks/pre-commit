@@ -1,0 +1,17 @@
+#!/bin/sh
+# Refuse tout commit qui contient un fichier pouvant être un export Bitwarden
+# (.json, .csv, .zip) en dehors des emplacements autorisés.
+# Blocks any commit containing a possible Bitwarden export outside allowed paths.
+# Activé par / enabled with:  git config core.hooksPath scripts/hooks
+
+bad=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '\.(json|csv|zip)$' \
+  | grep -v -E '^src/bwreader/locales/[A-Za-z_-]+\.json$' \
+  | grep -v -E '^tests/fixtures/.+\.fake\.json$')
+
+if [ -n "$bad" ]; then
+  echo "Commit refusé : ces fichiers pourraient être des exports Bitwarden :" >&2
+  echo "Commit refused: these files could be Bitwarden exports:" >&2
+  echo "$bad" >&2
+  exit 1
+fi
+exit 0

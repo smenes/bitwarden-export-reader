@@ -1,0 +1,35 @@
+# ---------------------------------------------------------------------------
+# SÉCURITÉ : aucun export Bitwarden ne doit JAMAIS être commité.
+# Tous les .json / .csv / .zip sont ignorés partout. Seules exceptions :
+#   - les fichiers de traduction de l'app ;
+#   - les fichiers de test FACTICES, nommés *.fake.json, dans tests/fixtures/.
+# Le hook scripts/hooks/pre-commit vérifie la même règle avant chaque commit.
+# SECURITY: no Bitwarden export must EVER be committed (see above).
+# ---------------------------------------------------------------------------
+*.json
+*.csv
+*.zip
+*.json.bak
+!src/bwreader/locales/*.json
+!tests/fixtures/**/
+!tests/fixtures/**/*.fake.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Build (PyInstaller)
+build/
+dist/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
