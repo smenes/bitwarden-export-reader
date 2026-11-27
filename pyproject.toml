@@ -1,0 +1,45 @@
+[project]
+name = "bwreader"
+version = "0.1.0"
+description = "Open a password-protected Bitwarden JSON export offline and read it."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+# Runtime dependencies (pinned with hashes in requirements.txt):
+#   PySide6-Essentials : graphical interface (Qt).
+#   cryptography       : AES-256-CBC and Argon2id (not in the standard library).
+dependencies = [
+    "PySide6-Essentials>=6.8",
+    "cryptography>=44",
+]
+
+[project.gui-scripts]
+bwreader = "bwreader.__main__:main"
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+bwreader = ["locales/*.json", "assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+qt_api = "pyside6"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = [
+    "S101", # assert is fine in tests
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106", "S311"]

@@ -1,0 +1,11 @@
+# Development and build tools. Regenerate requirements-dev.txt with:
+#   pip-compile --generate-hashes --allow-unsafe -o requirements-dev.txt requirements-dev.in
+-c requirements.txt
+pytest
+pytest-qt
+ruff
+pyinstaller
+# Windows-only dependencies of PyInstaller, listed explicitly so that the
+# hash-pinned file also works on the Windows build machine.
+pefile!=2024.8.26  # excluded by PyInstaller on Windows
+pywin32-ctypes

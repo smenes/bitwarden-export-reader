@@ -1,0 +1,4 @@
+# Runtime dependencies. Regenerate requirements.txt with:
+#   pip-compile --generate-hashes --allow-unsafe -o requirements.txt requirements.in
+PySide6-Essentials
+cryptography
