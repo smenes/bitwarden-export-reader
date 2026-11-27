@@ -1,0 +1,101 @@
+# Pushing a tag such as v1.0.0 runs the tests, builds the Windows executable,
+# checks it, and publishes it in a GitHub Release with its SHA-256 checksum.
+# A tag with a dash (v0.1.0-beta) makes a "pre-release".
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    uses: ./.github/workflows/ci.yml
+
+  build-windows:
+    needs: tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies (exact versions, checked by hash)
+        run: python -m pip install --require-hashes -r requirements.txt -r requirements-dev.txt
+
+      - name: Check that the tag matches the app version
+        shell: bash
+        run: |
+          version=$(python -c "import sys; sys.path.insert(0, 'src'); import bwreader; print(bwreader.__version__)")
+          tag_version="${GITHUB_REF_NAME#v}"
+          if [ "${tag_version%%-*}" != "$version" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match __version__ $version" >&2
+            exit 1
+          fi
+
+      - name: Build the executable
+        run: python -m PyInstaller --clean --noconfirm packaging/bwreader.spec
+
+      - name: Check that nothing network-related is bundled
+        run: python packaging/check_bundle.py dist/BitwardenExportReader.exe
+
+      - name: Check that the executable starts
+        shell: pwsh
+        run: |
+          $process = Start-Process dist\BitwardenExportReader.exe -PassThru
+          Start-Sleep -Seconds 20
+          if ($process.HasExited) { throw "The app closed by itself (code $($process.ExitCode))" }
+          Stop-Process -Id $process.Id
+
+      - name: Name the file and compute its checksum
+        shell: bash
+        run: |
+          mkdir release
+          cp dist/BitwardenExportReader.exe "release/BitwardenExportReader-${GITHUB_REF_NAME}-windows.exe"
+          cd release
+          sha256sum -- *.exe > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows
+          path: release/
+          if-no-files-found: error
+
+  publish:
+    needs: build-windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # needed to create the release
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows
+          path: release
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "**Windows:** download \`BitwardenExportReader-${GITHUB_REF_NAME}-windows.exe\` below and double-click it."
+            echo "**Windows :** téléchargez \`BitwardenExportReader-${GITHUB_REF_NAME}-windows.exe\` ci-dessous et double-cliquez dessus."
+            echo
+            echo "Instructions (FR): https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/README.md"
+            echo "Instructions (EN): https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/README.en.md"
+            echo
+            echo "SHA-256:"
+            echo '```'
+            cat release/SHA256SUMS.txt
+            echo '```'
+          } > notes.md
+          prerelease=""
+          case "$GITHUB_REF_NAME" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" release/* \
+            --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --notes-file notes.md $prerelease
