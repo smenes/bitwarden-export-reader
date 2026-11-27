@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Bitwarden Export Reader
+Name[fr]=Lecteur d'export Bitwarden
+Comment=Open a password-protected Bitwarden export, offline
+Comment[fr]=Ouvrir un export Bitwarden protégé par mot de passe, hors ligne
+Exec=@PYTHON@ -m bwreader
+Icon=bwreader
+Terminal=false
+Categories=Utility;Security;
+Keywords=bitwarden;password;export;json;decrypt;
+Keywords[fr]=bitwarden;mot de passe;export;json;déchiffrer;
+StartupWMClass=bwreader
