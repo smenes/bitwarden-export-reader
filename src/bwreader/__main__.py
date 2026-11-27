@@ -53,7 +53,7 @@ def main() -> int:
     app = QApplication(sys.argv)
     app.setApplicationName("Bitwarden Export Reader")
     app.setDesktopFileName("bwreader")
-    app.setWindowIcon(QIcon(str(ASSETS / "icon.svg")))
+    app.setWindowIcon(QIcon(str(ASSETS / "icon.png")))
 
     translator.set_language(translator.best_match(QLocale.system().uiLanguages()))
 
