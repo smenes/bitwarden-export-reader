@@ -84,3 +84,75 @@ def test_language_switch_updates_texts(qtbot, window):
     assert window.open_page.open_button.text() == "Ouvrir"
     window.language_combo.setCurrentIndex(window.language_combo.findData("en"))
     assert window.open_page.open_button.text() == "Open"
+
+
+def visible_names(window):
+    tree = window.vault_page.tree
+    names = []
+    for i in range(tree.topLevelItemCount()):
+        header = tree.topLevelItem(i)
+        names.extend(header.child(j).text(0) for j in range(header.childCount()))
+    return names
+
+
+def test_search_and_folder_filter(qtbot, window):
+    window.open_page.load_path(str(SOURCE))
+    page = window.vault_page
+    assert len(visible_names(window)) == 10
+
+    page.search.setText("element archive")  # no accents, any case
+    page.rebuild_list()
+    assert visible_names(window) == ["FAKE Élément archivé  (Archived)"]
+
+    page.search.clear()
+    page.filter_combo.setCurrentIndex(page.filter_combo.findText("FAKE Finances"))
+    assert sorted(visible_names(window)) == [
+        "FAKE Banque en ligne (réauthentification)",
+        "FAKE Compte bancaire",
+        "★ FAKE Carte Visa",
+    ]
+    page.filter_combo.setCurrentIndex(page.filter_combo.findText("Favorites"))
+    assert sorted(visible_names(window)) == ["★ FAKE Carte Visa", "★ FAKE Courriel principal"]
+
+
+def test_copy_then_automatic_clear(qtbot, window, monkeypatch):
+    from PySide6.QtGui import QGuiApplication
+
+    from bwreader import clipboard as clipboard_module
+
+    monkeypatch.setattr(clipboard_module, "CLEAR_AFTER_SECONDS", 0)
+    window.open_page.load_path(str(SOURCE))
+    guard = window.vault_page.clipboard
+    guard.copy("FAKE-secret")
+    assert QGuiApplication.clipboard().text() == "FAKE-secret"
+    qtbot.waitUntil(lambda: QGuiApplication.clipboard().text() == "", timeout=2000)
+
+
+def test_clear_does_not_erase_something_copied_later(qtbot, window):
+    from PySide6.QtGui import QGuiApplication
+
+    window.open_page.load_path(str(SOURCE))
+    guard = window.vault_page.clipboard
+    guard.copy("FAKE-secret")
+    QGuiApplication.clipboard().setText("something else")
+    guard.clear_if_ours()
+    assert QGuiApplication.clipboard().text() == "something else"
+
+
+def test_closing_the_file_clears_our_copy(qtbot, window):
+    from PySide6.QtGui import QGuiApplication
+
+    window.open_page.load_path(str(SOURCE))
+    window.vault_page.clipboard.copy("FAKE-secret")
+    window.vault_page.close_vault()
+    assert QGuiApplication.clipboard().text() == ""
+
+
+def test_selecting_every_item_never_crashes(qtbot, window):
+    open_with_password(
+        qtbot, window, "unknown-things.fake.json", PASSWORDS["unknown-things.fake.json"]
+    )
+    page = window.vault_page
+    for index in range(len(page._vault.items)):
+        page._current = index
+        page._show_current()

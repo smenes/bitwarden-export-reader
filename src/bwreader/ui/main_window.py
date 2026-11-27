@@ -72,5 +72,5 @@ class MainWindow(QMainWindow):
 
     def closeEvent(self, event: QCloseEvent) -> None:  # noqa: N802 (Qt name)
         self.open_page.wait_for_thread()
-        self.vault_page.close_vault()
+        self.vault_page.close_vault()  # also clears the clipboard if it holds our copy
         super().closeEvent(event)
