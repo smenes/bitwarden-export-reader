@@ -1,0 +1,51 @@
+{
+  "_comment": "Traduction française. La langue de référence est l'anglais (en.json).",
+  "language.name": "Français",
+
+  "app.title": "Lecteur d'export Bitwarden",
+  "app.language": "Langue",
+
+  "button.ok": "OK",
+  "button.cancel": "Annuler",
+
+  "open.title": "Ouvrir un export Bitwarden",
+  "open.intro": "Choisissez le fichier .json exporté depuis Bitwarden avec un mot de passe. Tout reste sur cet ordinateur : rien n'est envoyé sur Internet.",
+  "open.choose_file": "Choisir le fichier…",
+  "open.file_filter": "Exports Bitwarden (*.json);;Tous les fichiers (*)",
+  "open.no_file": "Aucun fichier choisi pour l'instant. Vous pouvez aussi déposer le fichier sur cette fenêtre.",
+  "open.selected_file": "Fichier : {name}",
+  "open.password_label": "Mot de passe du fichier",
+  "open.show_password": "Afficher le mot de passe",
+  "open.open_button": "Ouvrir",
+  "open.decrypting": "Ouverture en cours… Cela peut prendre quelques secondes.",
+
+  "error.not_an_export": "Ce fichier n'est pas un export Bitwarden. Choisissez le fichier .json créé par Bitwarden.",
+  "error.too_large": "Ce fichier est trop gros pour être un export Bitwarden.",
+  "error.zip_export": "C'est un export .zip (avec pièces jointes). Il n'est pas protégé par mot de passe : ouvrez-le, puis choisissez le fichier data.json qu'il contient.",
+  "error.account_restricted": "Cet export est verrouillé avec la clé de votre compte Bitwarden, pas avec un mot de passe. Seul Bitwarden, connecté à ce même compte, peut l'ouvrir : cette clé n'est pas dans le fichier. Dans Bitwarden, refaites l'export en choisissant « Protégé par mot de passe ».",
+  "error.unsupported_settings": "Ce fichier est endommagé ou utilise des réglages que cette app ne prend pas en charge.",
+  "error.newer_format": "Ce fichier utilise un format plus récent que cette version de l'app. Cherchez une mise à jour de l'app.",
+  "error.wrong_password": "Mot de passe incorrect. Utilisez le mot de passe choisi au moment de l'export (ce n'est pas forcément votre mot de passe principal Bitwarden).",
+  "error.corrupted": "Le mot de passe est bon, mais le fichier est endommagé.",
+  "error.out_of_memory": "Pas assez de mémoire pour ouvrir ce fichier. Fermez d'autres programmes et réessayez.",
+  "error.read_failed": "Impossible de lire ce fichier. Vérifiez qu'il existe toujours et réessayez.",
+  "error.unexpected": "Un problème inattendu est survenu. Veuillez réessayer.",
+  "error.unexpected_title": "Problème inattendu",
+  "error.unexpected_details": "Un problème inattendu est survenu ({kind}). Votre fichier n'a pas été modifié.",
+
+  "vault.save_readable": "Enregistrer en clair…",
+  "vault.close_file": "Fermer le fichier",
+  "vault.was_unencrypted": "Ce fichier n'était pas protégé par un mot de passe : il est affiché directement.",
+  "vault.item_count": "Éléments : {count}",
+
+  "save.warning_title": "Enregistrer en clair ?",
+  "save.warning_text": "Le nouveau fichier contiendra TOUS vos mots de passe en clair, sans aucune protection. Toute personne qui obtient ce fichier peut les lire.\n\nGardez-le en lieu sûr (par exemple sur une clé USB chiffrée) et supprimez-le dès que vous n'en avez plus besoin.",
+  "save.warning_confirm": "J'ai compris, enregistrer",
+  "save.default_name": "export_bitwarden_en_clair.json",
+  "save.dialog_title": "Enregistrer en clair",
+  "save.file_filter": "Fichier JSON (*.json)",
+  "save.failed_title": "Non enregistré",
+  "save.failed_text": "Impossible d'enregistrer le fichier à cet endroit. Choisissez un autre dossier et réessayez.",
+  "save.done_title": "Enregistré",
+  "save.done_text": "Le fichier en clair « {name} » a été enregistré. Pensez à le supprimer quand vous n'en aurez plus besoin."
+}

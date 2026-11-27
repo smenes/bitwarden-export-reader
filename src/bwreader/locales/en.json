@@ -1,0 +1,51 @@
+{
+  "_comment": "English is the reference language: every key must exist here. See CONTRIBUTING.md to add a language.",
+  "language.name": "English",
+
+  "app.title": "Bitwarden Export Reader",
+  "app.language": "Language",
+
+  "button.ok": "OK",
+  "button.cancel": "Cancel",
+
+  "open.title": "Open a Bitwarden export",
+  "open.intro": "Choose the .json file you exported from Bitwarden with a password. Everything stays on this computer: nothing is sent over the Internet.",
+  "open.choose_file": "Choose the file…",
+  "open.file_filter": "Bitwarden exports (*.json);;All files (*)",
+  "open.no_file": "No file chosen yet. You can also drop the file on this window.",
+  "open.selected_file": "File: {name}",
+  "open.password_label": "File password",
+  "open.show_password": "Show the password",
+  "open.open_button": "Open",
+  "open.decrypting": "Opening… This can take a few seconds.",
+
+  "error.not_an_export": "This file is not a Bitwarden export. Choose the .json file created by Bitwarden.",
+  "error.too_large": "This file is too large to be a Bitwarden export.",
+  "error.zip_export": "This is a .zip export (with attachments). It is not password protected: open it, then choose the data.json file inside.",
+  "error.account_restricted": "This export is locked with your Bitwarden account key, not with a password. Only Bitwarden, signed in to the same account, can open it: that key is not in the file. In Bitwarden, export again and choose “Password protected”.",
+  "error.unsupported_settings": "This file is damaged or uses settings this app does not support.",
+  "error.newer_format": "This file uses a newer format than this version of the app. Look for an update of the app.",
+  "error.wrong_password": "Wrong password. Use the password chosen when the file was exported (it may not be your Bitwarden master password).",
+  "error.corrupted": "The password is right, but the file is damaged.",
+  "error.out_of_memory": "Not enough memory to open this file. Close other programs and try again.",
+  "error.read_failed": "This file could not be read. Check that it still exists and try again.",
+  "error.unexpected": "Something unexpected happened. Please try again.",
+  "error.unexpected_title": "Unexpected problem",
+  "error.unexpected_details": "Something unexpected happened ({kind}). Your file has not been changed.",
+
+  "vault.save_readable": "Save as readable file…",
+  "vault.close_file": "Close the file",
+  "vault.was_unencrypted": "This file was not protected by a password, so it is shown directly.",
+  "vault.item_count": "Items: {count}",
+
+  "save.warning_title": "Save in readable form?",
+  "save.warning_text": "The new file will contain ALL your passwords in readable form, without any protection. Anyone who gets this file can read them.\n\nKeep it somewhere safe (for example an encrypted USB key) and delete it once you no longer need it.",
+  "save.warning_confirm": "I understand, save",
+  "save.default_name": "bitwarden_export_readable.json",
+  "save.dialog_title": "Save as readable file",
+  "save.file_filter": "JSON file (*.json)",
+  "save.failed_title": "Not saved",
+  "save.failed_text": "The file could not be saved there. Choose another folder and try again.",
+  "save.done_title": "Saved",
+  "save.done_text": "The readable file “{name}” has been saved. Remember to delete it when you no longer need it."
+}
