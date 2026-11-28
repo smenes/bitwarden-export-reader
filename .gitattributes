@@ -1,0 +1,7 @@
+# Test exports must stay byte-for-byte identical on every system: never let
+# git convert their line endings (it does so by default on Windows).
+tests/fixtures/** -text
+
+# Shell scripts only run with Unix line endings.
+*.sh text eol=lf
+scripts/hooks/* text eol=lf
