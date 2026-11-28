@@ -154,3 +154,5 @@ Each language is a plain text file, and no programming is needed. See [Add a lan
 ## License
 
 [MIT](LICENSE). Bitwarden is a trademark of Bitwarden Inc. This project is not affiliated with or endorsed by Bitwarden.
+
+The Windows executable and the Linux archive contain other free software (Python, Qt and more), each under its own license. To read them: in the app, click **About** at the bottom right, then **View licenses**. They are also in the `LICENSES.txt` file of the Linux archive.

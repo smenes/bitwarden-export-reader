@@ -154,3 +154,5 @@ Chaque langue est un simple fichier texte, et il n'y a pas besoin de savoir prog
 ## Licence
 
 [MIT](LICENSE). Bitwarden est une marque de Bitwarden Inc. Ce projet n'est ni affilié à Bitwarden, ni approuvé par Bitwarden.
+
+L'exe Windows et l'archive Linux contiennent d'autres logiciels libres (Python, Qt et d'autres), chacun sous sa propre licence. Pour les consulter : dans l'app, bouton **À propos** en bas à droite, puis **Voir les licences**. Ils sont aussi dans le fichier `LICENSES.txt` de l'archive Linux.

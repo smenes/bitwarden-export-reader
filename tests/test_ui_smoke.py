@@ -217,3 +217,34 @@ def test_reopening_a_file_folds_everything_again(qtbot, window):
     window.vault_page.close_vault()
     window.open_page.load_path(str(SOURCE))
     assert not any(c.isExpanded() for c in categories(window))
+
+
+def test_about_window_shows_version_and_license(qtbot, window):
+    from bwreader import __version__
+    from bwreader.ui.about import AboutDialog
+
+    dialog = AboutDialog(window)
+    qtbot.addWidget(dialog)
+    texts = " ".join(label.text() for label in dialog.findChildren(type(window.language_label)))
+    assert __version__ in texts and "MIT" in texts
+    assert window.about_button.text() == "About"
+
+
+def test_licenses_are_shown_when_bundled(qtbot, tmp_path, monkeypatch):
+    from bwreader.ui import about
+
+    licenses = tmp_path / "LICENSES.txt"
+    licenses.write_text("FAKE license list\nQt: LGPL-3.0-only\n", encoding="utf-8")
+    monkeypatch.setattr(about, "LICENSES_FILE", licenses)
+    dialog = about.LicensesDialog()
+    qtbot.addWidget(dialog)
+    assert dialog.text.toPlainText().startswith("FAKE license list")
+
+
+def test_licenses_explained_when_running_from_source(qtbot, tmp_path, monkeypatch):
+    from bwreader.ui import about
+
+    monkeypatch.setattr(about, "LICENSES_FILE", tmp_path / "missing.txt")
+    dialog = about.LicensesDialog()
+    qtbot.addWidget(dialog)
+    assert dialog.text.text() == translator.t("app.licenses_missing")

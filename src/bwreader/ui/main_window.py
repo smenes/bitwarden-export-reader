@@ -15,8 +15,10 @@ from PySide6.QtWidgets import (
 
 from ..export_file import ExportFile
 from ..i18n import t, translator
+from .about import AboutDialog
 from .open_page import OpenPage
 from .vault_page import VaultPage
+from .widgets import small_button
 
 
 class MainWindow(QMainWindow):
@@ -40,9 +42,14 @@ class MainWindow(QMainWindow):
         self.open_page.opened.connect(self._show_vault)
         self.vault_page.closed.connect(self._show_open_page)
 
-        # Bottom bar: clipboard messages on the left, language on the right.
+        self.about_button = small_button("")
+        self.about_button.clicked.connect(self.show_about)
+
+        # Bottom bar: clipboard messages on the left; "About" and language on the right.
         bottom = QHBoxLayout()
         bottom.addWidget(self.vault_page.status, 1)
+        bottom.addWidget(self.about_button)
+        bottom.addSpacing(12)
         bottom.addWidget(self.language_label)
         bottom.addWidget(self.language_combo)
 
@@ -56,8 +63,12 @@ class MainWindow(QMainWindow):
     def retranslate(self) -> None:
         self.setWindowTitle(t("app.title"))
         self.language_label.setText(t("app.language"))
+        self.about_button.setText(t("app.about"))
         self.open_page.retranslate()
         self.vault_page.retranslate()
+
+    def show_about(self) -> None:
+        AboutDialog(self).exec()
 
     def _language_changed(self) -> None:
         translator.set_language(self.language_combo.currentData())
