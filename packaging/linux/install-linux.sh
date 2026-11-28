@@ -54,7 +54,7 @@ rm -rf -- "$VENV"
 echo "Adding the launcher to the applications menu"
 mkdir -p -- "$(dirname -- "$DESKTOP_FILE")" "$(dirname -- "$ICON_FILE")"
 cp -- "$REPO/src/bwreader/assets/icon.svg" "$ICON_FILE"
-sed "s|@PYTHON@|$VENV/bin/python|" "$REPO/packaging/linux/bwreader.desktop" > "$DESKTOP_FILE"
+sed "s|@EXEC@|\"$VENV/bin/python\" -m bwreader|" "$REPO/packaging/linux/bwreader.desktop" > "$DESKTOP_FILE"
 refresh_menu
 
 echo "Done. Look for \"Bitwarden Export Reader\" in your applications."

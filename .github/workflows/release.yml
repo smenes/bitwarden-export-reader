@@ -1,6 +1,6 @@
-# Pushing a tag such as v1.0.0 runs the tests, builds the Windows executable,
-# checks it, and publishes it in a GitHub Release with its SHA-256 checksum.
-# A tag with a dash (v0.1.0-beta) makes a "pre-release".
+# Pushing a tag such as v1.0.0 runs the tests, builds the Windows executable
+# and the Linux .zip, checks them, and publishes them in a GitHub Release with
+# their SHA-256 checksums. A tag with a dash (v0.1.0-beta) makes a "pre-release".
 name: Release
 
 on:
@@ -14,8 +14,24 @@ jobs:
   tests:
     uses: ./.github/workflows/ci.yml
 
+  check-tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check that the tag matches the app version
+        run: |
+          version=$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' src/bwreader/__init__.py)
+          tag_version="${GITHUB_REF_NAME#v}"
+          if [ -z "$version" ] || [ "${tag_version%%-*}" != "$version" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match __version__ $version" >&2
+            exit 1
+          fi
+
   build-windows:
-    needs: tests
+    needs: [tests, check-tag]
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -28,16 +44,6 @@ jobs:
 
       - name: Install dependencies (exact versions, checked by hash)
         run: python -m pip install --require-hashes -r requirements.txt -r requirements-dev.txt
-
-      - name: Check that the tag matches the app version
-        shell: bash
-        run: |
-          version=$(python -c "import sys; sys.path.insert(0, 'src'); import bwreader; print(bwreader.__version__)")
-          tag_version="${GITHUB_REF_NAME#v}"
-          if [ "${tag_version%%-*}" != "$version" ]; then
-            echo "Tag $GITHUB_REF_NAME does not match __version__ $version" >&2
-            exit 1
-          fi
 
       - name: Build the executable
         run: python -m PyInstaller --clean --noconfirm packaging/bwreader.spec
@@ -53,14 +59,12 @@ jobs:
           if ($process.HasExited) { throw "The app closed by itself (code $($process.ExitCode))" }
           Stop-Process -Id $process.Id
 
-      - name: Name the file and compute its checksum
+      - name: Name the file
         shell: bash
         run: |
           mkdir release
           cp dist/BitwardenExportReader.exe "release/BitwardenExportReader-${GITHUB_REF_NAME}-windows.exe"
-          cd release
-          sha256sum -- *.exe > SHA256SUMS.txt
-          cat SHA256SUMS.txt
+          sha256sum -- release/*
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -68,16 +72,75 @@ jobs:
           path: release/
           if-no-files-found: error
 
+  build-linux:
+    needs: [tests, check-tag]
+    # A fixed, not too recent Ubuntu (not "latest"), so that the program also
+    # runs on other Linux systems, as long as they are not older than it.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Install the system libraries Qt needs
+        run: >
+          sudo apt-get update &&
+          sudo apt-get install -y --no-install-recommends
+          libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3 libglib2.0-0
+
+      - name: Install dependencies (exact versions, checked by hash)
+        run: python -m pip install --require-hashes -r requirements.txt -r requirements-dev.txt
+
+      - name: Build the program
+        run: python -m PyInstaller --clean --noconfirm packaging/bwreader.spec
+
+      - name: Check that nothing network-related is bundled
+        run: python packaging/check_bundle.py dist/BitwardenExportReader
+
+      - name: Check that the program starts
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          dist/BitwardenExportReader &
+          pid=$!
+          sleep 20
+          if ! kill -0 "$pid"; then
+            wait "$pid" || echo "The app closed by itself (code $?)" >&2
+            exit 1
+          fi
+          kill "$pid"
+
+      - name: Make the .zip (program, installer, instructions)
+        run: |
+          python packaging/linux/make_zip.py dist/BitwardenExportReader "$GITHUB_REF_NAME" release
+          sha256sum -- release/*
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux
+          path: release/
+          if-no-files-found: error
+
   publish:
-    needs: build-windows
+    needs: [build-windows, build-linux]
     runs-on: ubuntu-latest
     permissions:
       contents: write # needed to create the release
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: windows
           path: release
+          merge-multiple: true # Windows and Linux files in the same folder
+
+      - name: Compute the checksums
+        run: |
+          cd release
+          sha256sum -- * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
 
       - name: Create the GitHub release
         env:
@@ -86,6 +149,9 @@ jobs:
           {
             echo "**Windows:** download \`BitwardenExportReader-${GITHUB_REF_NAME}-windows.exe\` below and double-click it."
             echo "**Windows :** téléchargez \`BitwardenExportReader-${GITHUB_REF_NAME}-windows.exe\` ci-dessous et double-cliquez dessus."
+            echo
+            echo "**Linux:** download \`BitwardenExportReader-${GITHUB_REF_NAME}-linux-x86_64.zip\`, extract it and follow README.txt. Works offline."
+            echo "**Linux :** téléchargez \`BitwardenExportReader-${GITHUB_REF_NAME}-linux-x86_64.zip\`, décompressez-le et suivez LISEZMOI.txt. Fonctionne hors ligne."
             echo
             echo "Instructions (FR): https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/README.md"
             echo "Instructions (EN): https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/README.en.md"

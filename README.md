@@ -112,11 +112,13 @@ Un export de votre coffre personnel ne contient pas les éléments de vos organi
 
 ## Vérifier le fichier téléchargé (facultatif)
 
-Chaque version publie un fichier `SHA256SUMS.txt`. Pour vérifier que l'exe n'a pas été modifié, ouvrez PowerShell dans le dossier du fichier et tapez :
+Chaque version publie un fichier `SHA256SUMS.txt`. Pour vérifier que le fichier n'a pas été modifié, ouvrez PowerShell dans le dossier du fichier et tapez :
 
 ```powershell
 Get-FileHash .\BitwardenExportReader-*-windows.exe
 ```
+
+Sous Linux, dans un terminal : `sha256sum BitwardenExportReader-*-linux-x86_64.zip`.
 
 Le résultat doit être identique à la valeur indiquée dans `SHA256SUMS.txt` et sur la page de la version.
 
@@ -129,15 +131,21 @@ Le résultat doit être identique à la valeur indiquée dans `SHA256SUMS.txt` e
 
 ## Linux
 
-Il n'y a pas encore de fichier tout prêt pour Linux. Avec Python 3.11 ou plus récent :
+1. Sur la page des **[versions publiées](../../releases/latest)**, téléchargez le fichier qui se termine par **`-linux-x86_64.zip`**.
+2. Décompressez-le, puis suivez le fichier `LISEZMOI.txt` qu'il contient. En bref : dans un terminal ouvert dans le dossier décompressé, tapez `sh install.sh`.
+3. L'app apparaît dans le menu des applications. Pour la retirer : `sh install.sh --uninstall`.
+
+L'archive contient tout ce qu'il faut, y compris son propre Python, et s'installe sans Internet ni mot de passe administrateur. Gardez-la à côté de votre export : vous pourrez réinstaller l'app même hors ligne.
+
+### Depuis le code source
+
+Avec Python 3.11 ou plus récent. L'installation télécharge les bibliothèques, il faut donc Internet :
 
 ```bash
 git clone <adresse de ce dépôt>
 cd bitwarden-export-reader
 sh packaging/linux/install-linux.sh
 ```
-
-L'app apparaît ensuite dans le menu des applications. Pour la retirer : `sh packaging/linux/install-linux.sh --uninstall`.
 
 ## Ajouter une langue
 

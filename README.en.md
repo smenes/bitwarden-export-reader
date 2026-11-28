@@ -112,11 +112,13 @@ An export of your personal vault does not contain the items of your organization
 
 ## Check the downloaded file (optional)
 
-Each release publishes a `SHA256SUMS.txt` file. To check that the exe has not been tampered with, open PowerShell in the file's folder and type:
+Each release publishes a `SHA256SUMS.txt` file. To check that the file has not been tampered with, open PowerShell in the file's folder and type:
 
 ```powershell
 Get-FileHash .\BitwardenExportReader-*-windows.exe
 ```
+
+On Linux, in a terminal: `sha256sum BitwardenExportReader-*-linux-x86_64.zip`.
 
 The result must match the value in `SHA256SUMS.txt` and on the release page.
 
@@ -129,15 +131,21 @@ The result must match the value in `SHA256SUMS.txt` and on the release page.
 
 ## Linux
 
-There is no ready-made Linux file yet. With Python 3.11 or newer:
+1. On the **[releases page](../../releases/latest)**, download the file ending with **`-linux-x86_64.zip`**.
+2. Extract it, then follow the `README.txt` file inside. In short: in a terminal opened in the extracted folder, type `sh install.sh`.
+3. The app appears in the applications menu. To remove it: `sh install.sh --uninstall`.
+
+The archive contains everything needed, including its own Python, and installs without Internet or an administrator password. Keep it next to your export: you can reinstall the app even offline.
+
+### From the source code
+
+With Python 3.11 or newer. Installing downloads the libraries, so it needs Internet:
 
 ```bash
 git clone <address of this repository>
 cd bitwarden-export-reader
 sh packaging/linux/install-linux.sh
 ```
-
-The app then appears in the applications menu. To remove it: `sh packaging/linux/install-linux.sh --uninstall`.
 
 ## Add a language
 

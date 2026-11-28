@@ -1,0 +1,60 @@
+Lecteur d'export Bitwarden - Linux
+==================================
+
+Version : @VERSION@
+
+Ce dossier contient tout ce qu'il faut pour installer l'application, même
+sans Internet. Gardez-le à côté de votre export Bitwarden.
+
+L'application ouvre un export Bitwarden « Protégé par mot de passe »
+(.json) et affiche son contenu. Elle n'utilise jamais Internet.
+
+
+INSTALLER
+---------
+
+1. Décompressez l'archive .zip (clic droit sur le fichier, puis
+   « Extraire ici »).
+2. Ouvrez un terminal. Tapez  sh  suivi d'une espace, faites glisser le
+   fichier install.sh du dossier extrait dans la fenêtre du terminal,
+   puis appuyez sur Entrée.
+
+   Ou bien, dans un terminal ouvert dans le dossier extrait :
+
+       sh install.sh
+
+3. L'application apparaît dans le menu des applications :
+   « Lecteur d'export Bitwarden ».
+
+Pas besoin du mot de passe administrateur : l'installation se fait
+seulement pour votre compte, dans ~/.local/share/bwreader.
+
+
+LANCER SANS INSTALLER
+---------------------
+
+Dans un terminal ouvert dans le dossier extrait :
+
+    ./BitwardenExportReader
+
+
+DÉSINSTALLER
+------------
+
+    sh install.sh --uninstall
+
+
+BON À SAVOIR
+------------
+
+- Le programme contient son propre Python : il ne dépend pas de la version
+  de Python installée sur l'ordinateur.
+- Il fonctionne sur les ordinateurs 64 bits Intel ou AMD (x86_64), avec un
+  bureau Linux courant (GNOME, KDE, etc.).
+- Le démarrage prend quelques secondes : le programme se décompresse à
+  chaque lancement.
+- Le mode d'emploi complet est dans le fichier README.md de ce dossier.
+
+
+Licence MIT (voir LICENSE). Cette application est indépendante : elle n'est
+ni créée ni approuvée par Bitwarden.
