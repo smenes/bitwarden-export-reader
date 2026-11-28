@@ -5,7 +5,8 @@ pytest
 pytest-qt
 ruff
 pyinstaller
-# Windows-only dependencies of PyInstaller, listed explicitly so that the
-# hash-pinned file also works on the Windows build machine.
+# Windows-only dependencies of pytest and PyInstaller, listed explicitly so
+# that the hash-pinned file also works on Windows.
+colorama  # used by pytest on Windows
 pefile!=2024.8.26  # excluded by PyInstaller on Windows
 pywin32-ctypes
