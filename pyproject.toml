@@ -1,6 +1,6 @@
 [project]
 name = "bwreader"
-version = "0.1.0"
+version = "1.0.0"
 description = "Open a password-protected Bitwarden JSON export offline and read it."
 readme = "README.md"
 license = "MIT"

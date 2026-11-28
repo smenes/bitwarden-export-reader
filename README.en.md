@@ -142,7 +142,7 @@ The archive contains everything needed, including its own Python, and installs w
 With Python 3.11 or newer. Installing downloads the libraries, so it needs Internet:
 
 ```bash
-git clone <address of this repository>
+git clone https://github.com/smenes/bitwarden-export-reader.git
 cd bitwarden-export-reader
 sh packaging/linux/install-linux.sh
 ```
