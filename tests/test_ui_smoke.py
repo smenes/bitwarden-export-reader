@@ -156,3 +156,64 @@ def test_selecting_every_item_never_crashes(qtbot, window):
     for index in range(len(page._vault.items)):
         page._current = index
         page._show_current()
+
+
+def categories(window):
+    tree = window.vault_page.tree
+    return [tree.topLevelItem(i) for i in range(tree.topLevelItemCount())]
+
+
+def click(qtbot, tree, item, on_arrow=False):
+    from PySide6.QtCore import Qt
+
+    rect = tree.visualItemRect(item)
+    point = rect.center()
+    if on_arrow:  # the arrow sits in the indentation, left of the text
+        point.setX(rect.left() - tree.indentation() // 2)
+    qtbot.mouseClick(tree.viewport(), Qt.MouseButton.LeftButton, pos=point)
+
+
+def test_categories_start_folded_and_open_with_one_click(qtbot, window):
+    window.show()
+    qtbot.waitExposed(window)
+    window.open_page.load_path(str(SOURCE))
+    page = window.vault_page
+    tree = page.tree
+    assert categories(window) and not any(c.isExpanded() for c in categories(window))
+
+    first = categories(window)[0]
+    click(qtbot, tree, first)
+    assert first.isExpanded()
+    click(qtbot, tree, first)
+    assert not first.isExpanded()
+
+    # Clicking the arrow itself toggles once, not twice.
+    click(qtbot, tree, first, on_arrow=True)
+    assert first.isExpanded()
+
+    # Changing the folder filter keeps the user's choice.
+    page.filter_combo.setCurrentIndex(page.filter_combo.findText("Favorites"))
+    page.filter_combo.setCurrentIndex(page.filter_combo.findText("All"))
+    assert [c.isExpanded() for c in categories(window)] == [True] + [False] * (
+        len(categories(window)) - 1
+    )
+
+
+def test_search_unfolds_matches_then_restores(qtbot, window):
+    window.open_page.load_path(str(SOURCE))
+    page = window.vault_page
+    page.search.setText("fake")
+    page.rebuild_list()
+    assert all(c.isExpanded() for c in categories(window))
+
+    page.search.clear()
+    page.rebuild_list()
+    assert not any(c.isExpanded() for c in categories(window))
+
+
+def test_reopening_a_file_folds_everything_again(qtbot, window):
+    window.open_page.load_path(str(SOURCE))
+    categories(window)[0].setExpanded(True)
+    window.vault_page.close_vault()
+    window.open_page.load_path(str(SOURCE))
+    assert not any(c.isExpanded() for c in categories(window))

@@ -34,7 +34,8 @@ from .item_panel import ItemPanel
 from .save import save_readable_copy
 from .widgets import muted, plain_label
 
-INDEX_ROLE = Qt.ItemDataRole.UserRole
+INDEX_ROLE = Qt.ItemDataRole.UserRole  # on an item row: its index in the vault
+GROUP_ROLE = Qt.ItemDataRole.UserRole + 1  # on a category row: its group order
 
 ALL, FAVORITES, NO_GROUP, GROUP = "all", "favorites", "none", "group"
 
@@ -50,6 +51,7 @@ class VaultPage(QWidget):
         self._vault = Vault()
         self._search_texts: list[str] = []
         self._current: int | None = None
+        self._open_categories: set[int] = set()  # categories the user unfolded
 
         self.clipboard = ClipboardGuard(self)
         self.clipboard.copied.connect(self._on_copied)
@@ -97,8 +99,12 @@ class VaultPage(QWidget):
 
         self.tree = QTreeWidget()
         self.tree.setHeaderHidden(True)
-        self.tree.setRootIsDecorated(False)
         self.tree.setIndentation(12)
+        # Categories start folded; one click on the name opens or closes them.
+        self.tree.setExpandsOnDoubleClick(False)
+        self.tree.itemClicked.connect(self._toggle_category)
+        self.tree.itemExpanded.connect(self._remember_category)
+        self.tree.itemCollapsed.connect(self._remember_category)
         self.tree.currentItemChanged.connect(self._on_selection)
 
         left = QWidget()
@@ -158,6 +164,7 @@ class VaultPage(QWidget):
         self._vault.items.sort(key=presenter.sort_key)
         self._search_texts = [presenter.search_text(i, self._vault) for i in self._vault.items]
         self._current = None
+        self._open_categories = set()
         self.search.clear()
         self._clipboard_status = ""
         self.retranslate()
@@ -171,6 +178,7 @@ class VaultPage(QWidget):
         self._vault = Vault()
         self._search_texts = []
         self._current = None
+        self._open_categories = set()
         self.tree.clear()
         self.panel.show_item(None)
         self._clipboard_status = ""
@@ -243,27 +251,44 @@ class VaultPage(QWidget):
                 ]
             )
             header.setFlags(Qt.ItemFlag.ItemIsEnabled)
+            header.setData(0, GROUP_ROLE, order)
             font = QFont(self.tree.font())
             font.setBold(True)
             header.setFont(0, font)
             self.tree.addTopLevelItem(header)
+            holds_selection = False
             for index in indexes:
                 entry = QTreeWidgetItem([self._list_text(self._vault.items[index])])
                 entry.setData(0, INDEX_ROLE, index)
                 header.addChild(entry)
                 if index == self._current:
                     selected = entry
+                    holds_selection = True
+            # While searching, show the matches; otherwise keep what the user chose.
+            header.setExpanded(bool(query) or order in self._open_categories or holds_selection)
         if not groups and self._vault.items:
             empty = QTreeWidgetItem([t("vault.no_results")])
             empty.setFlags(Qt.ItemFlag.NoItemFlags)
             self.tree.addTopLevelItem(empty)
-        self.tree.expandAll()
         if selected is not None:
             self.tree.setCurrentItem(selected)
         else:
             self._current = None
         self.tree.blockSignals(False)
         self._show_current()
+
+    def _toggle_category(self, item: QTreeWidgetItem, _column: int = 0) -> None:
+        if item.data(0, GROUP_ROLE) is not None:
+            item.setExpanded(not item.isExpanded())
+
+    def _remember_category(self, item: QTreeWidgetItem) -> None:
+        order = item.data(0, GROUP_ROLE)
+        if order is None or self.search.text().strip():
+            return  # opened by a search, not by the user
+        if item.isExpanded():
+            self._open_categories.add(order)
+        else:
+            self._open_categories.discard(order)
 
     @staticmethod
     def _list_text(item: dict) -> str:
