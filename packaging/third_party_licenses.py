@@ -94,7 +94,9 @@ def _under(path: str, folders) -> bool:
 def _site_dirs() -> list[str]:
     dirs = set(site.getsitepackages()) | {site.getusersitepackages()}
     dirs |= {sysconfig.get_paths()["purelib"], sysconfig.get_paths()["platlib"]}
-    return sorted(dirs)
+    # On Windows, getsitepackages() also returns Python's own folder: keep only
+    # the real package folders.
+    return sorted(d for d in dirs if Path(d).name in ("site-packages", "dist-packages"))
 
 
 def _python_dirs() -> list[str]:
@@ -105,7 +107,8 @@ def _python_dirs() -> list[str]:
 
 
 def _site_top(path: str, site_dirs) -> str | None:
-    for folder in site_dirs:
+    """First folder (or file) of `path` inside the package folder holding it."""
+    for folder in sorted(site_dirs, key=len, reverse=True):  # most specific first
         if _under(path, [folder]):
             return Path(path).resolve().relative_to(Path(folder).resolve()).parts[0]
     return None

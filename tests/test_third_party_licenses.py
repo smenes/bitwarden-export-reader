@@ -52,3 +52,12 @@ def test_each_license_text_appears_once():
     assert text.count("License text: [1]") == 2
     assert text.startswith("Bitwarden Export Reader 9.9.9 - licenses")
     assert "MIT License" in text  # this app's own license comes first
+
+
+def test_the_most_specific_package_folder_wins(tmp_path):
+    # Windows lists both Python's folder and its site-packages folder.
+    packages = tmp_path / "Lib" / "site-packages"
+    module = packages / "somepackage" / "module.py"
+    module.parent.mkdir(parents=True)
+    module.write_text("")
+    assert tpl._site_top(str(module), [str(tmp_path), str(packages)]) == "somepackage"
