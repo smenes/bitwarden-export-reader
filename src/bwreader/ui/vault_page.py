@@ -126,6 +126,8 @@ class VaultPage(QWidget):
         splitter.setSizes([340, 600])
         splitter.setChildrenCollapsible(False)
 
+        # Clipboard messages. The main window shows this label in its bottom
+        # bar, next to the language selector.
         self.status = muted(plain_label())
 
         layout = QVBoxLayout(self)
@@ -133,7 +135,6 @@ class VaultPage(QWidget):
         layout.addLayout(bar)
         layout.addWidget(self.notice)
         layout.addWidget(splitter, 1)
-        layout.addWidget(self.status)
         self.retranslate()
 
     # --- texts -----------------------------------------------------------

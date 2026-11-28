@@ -1,4 +1,4 @@
-"""The main window: a language selector on top, and two screens."""
+"""The main window: two screens, and a bottom bar with the language selector."""
 
 from __future__ import annotations
 
@@ -32,11 +32,6 @@ class MainWindow(QMainWindow):
         self.language_combo.currentIndexChanged.connect(self._language_changed)
         self.language_label.setBuddy(self.language_combo)
 
-        top = QHBoxLayout()
-        top.addStretch(1)
-        top.addWidget(self.language_label)
-        top.addWidget(self.language_combo)
-
         self.open_page = OpenPage()
         self.vault_page = VaultPage()
         self.stack = QStackedWidget()
@@ -45,10 +40,16 @@ class MainWindow(QMainWindow):
         self.open_page.opened.connect(self._show_vault)
         self.vault_page.closed.connect(self._show_open_page)
 
+        # Bottom bar: clipboard messages on the left, language on the right.
+        bottom = QHBoxLayout()
+        bottom.addWidget(self.vault_page.status, 1)
+        bottom.addWidget(self.language_label)
+        bottom.addWidget(self.language_combo)
+
         central = QWidget()
         layout = QVBoxLayout(central)
-        layout.addLayout(top)
         layout.addWidget(self.stack, 1)
+        layout.addLayout(bottom)
         self.setCentralWidget(central)
         self.retranslate()
 
