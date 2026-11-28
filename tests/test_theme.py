@@ -44,3 +44,22 @@ def test_error_colour_is_readable_in_both_modes(monkeypatch):
     assert theme.error_color() == theme.ERROR_COLOR_LIGHT
     monkeypatch.setattr(theme, "is_dark", lambda: True)
     assert theme.error_color() == theme.ERROR_COLOR_DARK
+
+
+def test_standalone_linux_program_uses_the_portal_theme(monkeypatch):
+    env = {"QT_QPA_PLATFORMTHEME": "qt6ct"}  # a theme the program does not ship
+    monkeypatch.setattr(theme.os, "environ", env)
+    monkeypatch.setattr(theme.sys, "platform", "linux")
+    monkeypatch.setattr(theme.sys, "frozen", True, raising=False)
+    theme.prefer_portal_theme()
+    assert env["QT_QPA_PLATFORMTHEME"] == "xdgdesktopportal"
+
+
+@pytest.mark.parametrize(("platform", "frozen"), [("linux", False), ("win32", True)])
+def test_qt_keeps_its_theme_otherwise(monkeypatch, platform, frozen):
+    env = {}
+    monkeypatch.setattr(theme.os, "environ", env)
+    monkeypatch.setattr(theme.sys, "platform", platform)
+    monkeypatch.setattr(theme.sys, "frozen", frozen, raising=False)
+    theme.prefer_portal_theme()
+    assert env == {}

@@ -43,12 +43,14 @@ def build(program: Path, version: str, out_dir: Path) -> Path:
         "README.txt": (LINUX / "README.txt", REGULAR),
         "README.md": (ROOT / "README.md", REGULAR),
         "README.en.md": (ROOT / "README.en.md", REGULAR),
-        "LICENSE": (ROOT / "LICENSE", REGULAR),
+        # Written by the build next to the program: this app's license and
+        # the licenses of everything bundled in it.
+        "LICENSES.txt": (program.parent / "LICENSES.txt", REGULAR),
     }
     with zipfile.ZipFile(target, "w") as archive:
         for name, (source, mode) in files.items():
             info = _info(f"{folder}/{name}", mode)
-            if source.suffix == ".txt":
+            if source.name in ("LISEZMOI.txt", "README.txt"):
                 text = source.read_text(encoding="utf-8").replace("@VERSION@", version)
                 archive.writestr(info, text.encode("utf-8"))
             else:

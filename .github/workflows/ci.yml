@@ -39,8 +39,8 @@ jobs:
 
       - name: Lint
         run: |
-          python -m ruff check src tests
-          python -m ruff format --check src tests
+          python -m ruff check src tests packaging
+          python -m ruff format --check src tests packaging
 
       - name: Tests
         run: python -m pytest

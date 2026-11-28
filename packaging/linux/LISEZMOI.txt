@@ -56,5 +56,6 @@ BON À SAVOIR
 - Le mode d'emploi complet est dans le fichier README.md de ce dossier.
 
 
-Licence MIT (voir LICENSE). Cette application est indépendante : elle n'est
-ni créée ni approuvée par Bitwarden.
+Licence MIT. Le fichier LICENSES.txt contient cette licence et celles des
+composants inclus dans le programme (Python, Qt, etc.). Cette application
+est indépendante : elle n'est ni créée ni approuvée par Bitwarden.

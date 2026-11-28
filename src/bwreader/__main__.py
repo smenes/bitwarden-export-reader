@@ -50,6 +50,7 @@ def _windows_taskbar_identity() -> None:
 
 def main() -> int:
     _windows_taskbar_identity()
+    theme.prefer_portal_theme()
     app = QApplication(sys.argv)
     theme.follow_system_theme(app)
     app.setApplicationName("Bitwarden Export Reader")

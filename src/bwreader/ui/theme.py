@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import os
+import sys
+
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QApplication
@@ -15,6 +18,19 @@ ALWAYS_LIGHT_STYLES = {"windowsvista", "windows"}
 
 ERROR_COLOR_LIGHT = "#c0392b"
 ERROR_COLOR_DARK = "#ff7b72"  # same red, light enough to read on a dark background
+
+
+def prefer_portal_theme() -> None:
+    """Standalone Linux program: take the desktop theme from the XDG portal.
+
+    Call before creating the QApplication. The standalone program does not
+    ship Qt's GTK 3 theme plugin (see packaging/bwreader.spec), and Qt's
+    fallback theme ignores the dark mode. The XDG desktop portal theme, the
+    only one shipped, follows light/dark mode and shows the desktop's own
+    file dialogs. When running from the source code, Qt's choice is kept.
+    """
+    if sys.platform.startswith("linux") and getattr(sys, "frozen", False):
+        os.environ["QT_QPA_PLATFORMTHEME"] = "xdgdesktopportal"
 
 
 def follow_system_theme(app: QApplication) -> None:

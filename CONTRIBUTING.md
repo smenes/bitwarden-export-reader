@@ -81,5 +81,17 @@ git config core.hooksPath scripts/hooks   # refuse any Bitwarden export in a com
 
 - **Never** use a real vault for testing: see [`tests/fixtures/README.md`](tests/fixtures/README.md).
 - `BWREADER_DEBUG=1` prints error tracebacks to the terminal (never to a file).
-- Code style: `ruff check src tests` and `ruff format src tests`.
+- Code style: `ruff check src tests packaging` and `ruff format src tests packaging`.
 - Supporting a new Bitwarden field: add it to [`schema.py`](src/bwreader/schema.py) and add its label to the locale files.
+
+### Build the standalone program · Construire le programme autonome
+
+```bash
+.venv/bin/pyinstaller --clean --noconfirm packaging/bwreader.spec
+.venv/bin/python packaging/check_bundle.py dist/BitwardenExportReader*   # nothing network-related
+.venv/bin/python packaging/linux/make_zip.py dist/BitwardenExportReader v0.0.0 dist/   # Linux .zip
+```
+
+This writes the program and `LICENSES.txt` to `dist/`. [`packaging/third_party_licenses.py`](packaging/third_party_licenses.py) lists everything bundled with its license, and the build **stops** if a bundled library has no license it can identify. [`packaging/licenses/`](packaging/licenses) holds the license texts that the Python wheels do not ship (Qt's LGPL-3.0, ICU).
+
+**Using another version of Qt** (as the LGPL allows): install the version of PySide6-Essentials you want in the virtual environment (for example `.venv/bin/pip install --no-deps PySide6-Essentials==<version> shiboken6==<version>`, or your own build of it), then build again with the command above.

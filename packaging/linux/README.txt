@@ -52,5 +52,6 @@ GOOD TO KNOW
 - The full user guide is in the README.en.md file in this folder.
 
 
-MIT License (see LICENSE). This app is independent: it is not made or
-endorsed by Bitwarden.
+MIT License. The LICENSES.txt file contains it, along with the licenses
+of the components included in the program (Python, Qt, etc.). This app is
+independent: it is not made or endorsed by Bitwarden.
