@@ -55,7 +55,7 @@ Windows only asks once.
 7. Rarely needed information (previous passwords, dates, passkeys…) is under **More details**.
 8. When you are done, click **Close the file** or close the window.
 
-The language (English or French) follows your computer's settings. You can change it at the top right.
+The language (English or French) follows your computer's settings. You can change it at the bottom right.
 
 ### Save as readable file
 

@@ -55,7 +55,7 @@ Windows ne pose la question qu'une fois.
 7. Les informations rares (anciens mots de passe, dates, passkeys…) sont rangées sous **Plus de détails**.
 8. Quand vous avez terminé, cliquez sur **Fermer le fichier** ou fermez la fenêtre.
 
-La langue (français ou anglais) est choisie selon votre ordinateur. Vous pouvez la changer en haut à droite.
+La langue (français ou anglais) est choisie selon votre ordinateur. Vous pouvez la changer en bas à droite.
 
 ### Enregistrer en clair
 
