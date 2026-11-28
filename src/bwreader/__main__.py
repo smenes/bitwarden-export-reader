@@ -12,7 +12,7 @@ from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
 
 from .i18n import t, translator
-from .ui import dialogs
+from .ui import dialogs, theme
 from .ui.main_window import MainWindow
 
 ASSETS = Path(__file__).resolve().parent / "assets"
@@ -51,6 +51,7 @@ def _windows_taskbar_identity() -> None:
 def main() -> int:
     _windows_taskbar_identity()
     app = QApplication(sys.argv)
+    theme.follow_system_theme(app)
     app.setApplicationName("Bitwarden Export Reader")
     app.setDesktopFileName("bwreader")
     app.setWindowIcon(QIcon(str(ASSETS / "icon.png")))

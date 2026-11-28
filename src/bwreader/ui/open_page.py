@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QDragEnterEvent, QDropEvent, QFont
+from PySide6.QtGui import QDragEnterEvent, QDropEvent, QFont, QGuiApplication
 from PySide6.QtWidgets import (
     QCheckBox,
     QFileDialog,
@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
 
 from ..export_file import ExportError, ExportFile, read_export
 from ..i18n import t
+from . import theme
 from .worker import DecryptThread
 
 
@@ -97,6 +98,8 @@ class OpenPage(QWidget):
         row.addWidget(holder, 3)
         row.addStretch(1)
 
+        # Recolour an error shown while the user switches light/dark mode.
+        QGuiApplication.styleHints().colorSchemeChanged.connect(self._show_status)
         self.retranslate()
         self._update_state()
 
@@ -122,7 +125,7 @@ class OpenPage(QWidget):
             self.status.setStyleSheet("")
             self.status.setText(t("open.decrypting"))
         elif self._error_code:
-            self.status.setStyleSheet("color: #c0392b; font-weight: bold;")
+            self.status.setStyleSheet(f"color: {theme.error_color()}; font-weight: bold;")
             self.status.setText(t(f"error.{self._error_code}"))
         else:
             self.status.setText("")
